@@ -9,9 +9,37 @@ const results = document.querySelector("#results");
 const comments = document.querySelector("#comments");
 const documentPages = document.querySelector("#document-pages");
 const jsonView = document.querySelector("#json");
+const skillContent = document.querySelector("#skill-content");
+const skillStatus = document.querySelector("#skill-status");
+const copySkill = document.querySelector("#copy-skill");
 let output = null;
 let pdfjsPromise;
 let operation = 0;
+
+async function loadSkill() {
+  try {
+    const response = await fetch("./llm-skills.md");
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    skillContent.textContent = await response.text();
+    copySkill.disabled = false;
+    skillStatus.textContent = "Copy or download this guide to share with your AI assistant.";
+  } catch (error) {
+    skillStatus.textContent = `Could not load the Markdown guide: ${error.message}. Make sure the app is served over HTTP and llm-skills.md is available.`;
+    skillStatus.classList.add("error");
+  }
+}
+
+copySkill.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(skillContent.textContent);
+    skillStatus.textContent = "Markdown guide copied to clipboard.";
+    skillStatus.classList.remove("error");
+  } catch (error) {
+    skillStatus.textContent = `Could not copy the guide: ${error.message}. Use Download .md instead.`;
+    skillStatus.classList.add("error");
+  }
+});
+loadSkill();
 
 function setStatus(message, error = false) {
   status.textContent = message;

@@ -30,6 +30,15 @@ input[type="file"]:focus-visible + * { outline: 3px solid #8abb98; }
 .privacy span { color: #47745b; }
 #status { min-height: 22px; color: #50665a; font-size: 14px; margin: 22px 0 0; }
 #status.error { color: #a02b26; }
+.skill-box { margin-top: 30px; padding: 24px; border: 1px solid #d5e5d7; border-radius: 14px; background: #fff; }
+.skill-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
+.skill-heading p:not(.eyebrow) { color: #64746b; font-size: 14px; line-height: 1.5; margin: 0; max-width: 520px; }
+.skill-heading .button { text-decoration: none; }
+.button:disabled { cursor: not-allowed; opacity: .5; }
+#skill-status { margin: 16px 0 0; color: #50665a; font-size: 13px; }
+#skill-status.error { color: #a02b26; }
+.skill-content { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 320px; margin-bottom: 0; }
+.skill-content:empty { display: none; }
 #results { border-top: 1px solid #dfe7df; margin-top: 30px; padding-top: 38px; }
 .results-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; }
 .results-heading h2 { font-family: Georgia, serif; font-size: 32px; font-weight: 400; }
@@ -60,4 +69,5 @@ footer { color: #819087; font-size: 12px; text-align: center; padding: 0 20px 30
   .upload { padding: 24px; gap: 16px; }
   .upload-icon { width: 40px; height: 40px; }
   .results-heading { flex-direction: column; }
+  .skill-heading { flex-direction: column; }
 }

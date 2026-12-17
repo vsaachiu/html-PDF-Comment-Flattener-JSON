@@ -12,6 +12,8 @@ python3 -m http.server 8000
 
 Open <http://localhost:8000>, choose an annotated PDF (such as `inputs/test1.pdf`), then copy or download the annotated text or JSON. Stop the server with Ctrl+C.
 
+The page also offers a copyable, downloadable [LLM skills guide](./llm-skills.md) to share alongside the JSON export. It explains the schema, comment locations, and extraction limitations.
+
 ## Host on GitHub Pages
 
 Push the app files to a GitHub repository. In the repository's **Settings → Pages**, choose **Deploy from a branch**, select the branch containing the app and the `/ (root)` folder, then save. GitHub will display the published URL after deployment.

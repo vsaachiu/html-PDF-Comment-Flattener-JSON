@@ -27,6 +27,22 @@
     <p class="privacy"><span aria-hidden="true">◈</span> Your PDF stays in your browser. The PDF.js library loads from a CDN; your document is not uploaded.</p>
     <p id="status" role="status" aria-live="polite">Ready to extract comments.</p>
 
+    <section class="skill-box" aria-labelledby="skill-title">
+      <div class="skill-heading">
+        <div>
+          <p class="eyebrow">FOR YOUR AI ASSISTANT</p>
+          <h2 id="skill-title">LLM skills guide</h2>
+          <p>Share this Markdown guide with the JSON export to help your assistant interpret the document and its comments.</p>
+        </div>
+        <div class="actions">
+          <button id="copy-skill" class="button secondary" type="button" disabled>Copy Markdown</button>
+          <a class="button primary" href="./llm-skills.md" download="llm-skills.md">Download .md</a>
+        </div>
+      </div>
+      <p id="skill-status" role="status" aria-live="polite">Loading guide…</p>
+      <pre id="skill-content" class="skill-content" tabindex="0" aria-label="LLM skills guide Markdown"></pre>
+    </section>
+
     <section id="results" hidden aria-labelledby="results-title">
       <div class="results-heading">
         <div>
