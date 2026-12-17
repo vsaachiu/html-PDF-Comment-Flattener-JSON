@@ -1,0 +1,63 @@
+:root {
+  color-scheme: light;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #17241e;
+  background: #f5f7f2;
+  font-synthesis: none;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 1000px; margin: 0 auto; padding: 72px 28px 80px; }
+header { max-width: 720px; margin-bottom: 42px; }
+.eyebrow { color: #47745b; font-size: 11px; font-weight: 800; letter-spacing: .15em; margin: 0 0 14px; }
+h1 { font-family: Georgia, serif; font-size: clamp(38px, 6vw, 64px); font-weight: 400; letter-spacing: -.045em; line-height: 1.06; margin: 0 0 20px; }
+h2 { font-size: 20px; letter-spacing: -.025em; margin: 0 0 8px; }
+.intro { color: #596961; font-size: 17px; line-height: 1.65; max-width: 610px; margin: 0; }
+.upload { display: flex; align-items: flex-start; gap: 24px; padding: 34px; background: #fff; border: 1px dashed #9ab6a2; border-radius: 16px; }
+.upload.dragging { border-color: #256640; background: #edf7ee; }
+.upload p { color: #64746b; margin: 0 0 20px; line-height: 1.5; }
+.upload-icon { display: grid; place-items: center; flex: none; width: 52px; height: 52px; border-radius: 13px; background: #e7f2e7; color: #34694b; font-size: 27px; }
+input[type="file"] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+input[type="file"]:focus-visible + * { outline: 3px solid #8abb98; }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 0 17px; border: 1px solid transparent; border-radius: 8px; font: inherit; font-size: 14px; font-weight: 650; cursor: pointer; }
+.button:focus-visible, summary:focus-visible { outline: 3px solid #8abb98; outline-offset: 3px; }
+.upload:has(input:focus-visible) label { outline: 3px solid #8abb98; outline-offset: 3px; }
+.primary { background: #275b3d; color: white; }
+.primary:hover { background: #19492e; }
+.secondary { color: #275b3d; border-color: #bacbc0; background: white; }
+.secondary:hover { background: #edf5ee; }
+.privacy { color: #6b7b70; font-size: 13px; line-height: 1.5; margin: 16px 0 0; }
+.privacy span { color: #47745b; }
+#status { min-height: 22px; color: #50665a; font-size: 14px; margin: 22px 0 0; }
+#status.error { color: #a02b26; }
+#results { border-top: 1px solid #dfe7df; margin-top: 30px; padding-top: 38px; }
+.results-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; }
+.results-heading h2 { font-family: Georgia, serif; font-size: 32px; font-weight: 400; }
+#summary { margin: 0; color: #6b7b70; font-size: 14px; }
+.actions { display: flex; gap: 9px; flex-wrap: wrap; }
+.notice { background: #f3efdf; color: #695b31; border-radius: 8px; padding: 12px 15px; font-size: 13px; line-height: 1.5; margin: 26px 0 18px; }
+#document-pages { display: grid; gap: 18px; }
+.document-page { background: white; border: 1px solid #e1e9e1; border-radius: 12px; padding: 24px; }
+.document-page h3 { margin: 0 0 16px; font-size: 13px; color: #47745b; }
+.page-text { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.65; }
+.inline-comment { display: block; white-space: normal; margin: 14px 0; padding: 13px 15px; border-left: 3px solid #79a984; border-radius: 5px; background: #edf5ed; color: #2f5039; font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.inline-comment .comment-text { margin-top: 8px; }
+.unplaced-heading { display: block; margin-top: 18px; font-size: 13px; font-weight: 700; color: #8a652c; }
+.comments { display: grid; gap: 12px; }
+details .comments { margin-top: 16px; }
+.comment { background: white; border: 1px solid #e1e9e1; border-radius: 12px; padding: 20px; }
+.meta { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; color: #6c7d72; font-size: 12px; font-weight: 650; }
+.page { background: #e9f2e9; color: #326245; border-radius: 5px; padding: 5px 8px; }
+.comment-text { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.6; margin: 16px 0 0; }
+.context { border-left: 3px solid #b5cfb7; color: #5b6d60; font-size: 14px; line-height: 1.55; margin: 16px 0 0; padding-left: 13px; overflow-wrap: anywhere; }
+.context strong { display: block; color: #45634e; font-size: 11px; letter-spacing: .07em; text-transform: uppercase; margin-bottom: 4px; }
+details { margin-top: 22px; color: #315a40; font-size: 14px; }
+summary { cursor: pointer; font-weight: 650; }
+pre { background: #1d2c24; color: #e3f0e2; padding: 20px; border-radius: 10px; overflow: auto; font-size: 12px; line-height: 1.5; max-height: 500px; }
+footer { color: #819087; font-size: 12px; text-align: center; padding: 0 20px 30px; }
+@media (max-width: 600px) {
+  main { padding: 44px 20px 60px; }
+  .upload { padding: 24px; gap: 16px; }
+  .upload-icon { width: 40px; height: 40px; }
+  .results-heading { flex-direction: column; }
+}

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDF Comment Extractor</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">PDF → AI-READY JSON</p>
+      <h1>Give your PDF feedback context.</h1>
+      <p class="intro">Read PDF feedback in the context of the full document. Export the annotated text or structured JSON for your AI tool.</p>
+    </header>
+
+    <section class="upload" id="drop-zone" aria-labelledby="upload-title">
+      <div class="upload-icon" aria-hidden="true">↗</div>
+      <div>
+        <h2 id="upload-title">Choose an annotated PDF</h2>
+        <p>Drop a file here, or select one from your device.</p>
+        <label class="button primary" for="file-input">Choose PDF</label>
+        <input id="file-input" type="file" accept=".pdf,application/pdf">
+      </div>
+    </section>
+    <p class="privacy"><span aria-hidden="true">◈</span> Your PDF stays in your browser. The PDF.js library loads from a CDN; your document is not uploaded.</p>
+    <p id="status" role="status" aria-live="polite">Ready to extract comments.</p>
+
+    <section id="results" hidden aria-labelledby="results-title">
+      <div class="results-heading">
+        <div>
+          <p class="eyebrow">EXTRACTION RESULTS</p>
+          <h2 id="results-title">Your annotated document</h2>
+          <p id="summary"></p>
+        </div>
+        <div class="actions">
+          <button id="copy-text" class="button secondary" type="button">Copy text</button>
+          <button id="download-text" class="button secondary" type="button">Download text</button>
+          <button id="copy" class="button secondary" type="button">Copy JSON</button>
+          <button id="download" class="button primary" type="button">Download JSON</button>
+        </div>
+      </div>
+      <p class="notice">Text order and comment locations are approximations based on PDF positioning. Comments without a reliable location appear at the end of their page. Verify against the original.</p>
+      <div id="document-pages"></div>
+      <details>
+        <summary>View comment list</summary>
+        <div id="comments" class="comments"></div>
+      </details>
+      <details>
+        <summary>View JSON output</summary>
+        <pre id="json"></pre>
+      </details>
+    </section>
+  </main>
+  <footer>Built for thoughtful feedback · No account required</footer>
+</body>
+</html>
